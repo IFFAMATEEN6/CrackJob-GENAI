@@ -1,0 +1,54 @@
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: rgba(5, 8, 13, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.loading-spinner {
+    position: relative;
+    width: 8rem;
+    height: 8rem;
+    animation: loading-spinner-rotate 2.8s linear infinite;
+
+    span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1.45rem;
+        height: 1.45rem;
+        margin: -0.725rem;
+        border-radius: 50%;
+        background: #62666d;
+        transform: rotate(calc(var(--dot-index) * 30deg)) translateY(-3.2rem);
+        animation: loading-dot-pulse 2.8s ease-in-out infinite;
+        animation-delay: calc(var(--dot-index) * -0.23s);
+    }
+
+    span:nth-child(4) {
+        background: #f4f5f6;
+    }
+}
+
+@keyframes loading-spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loading-dot-pulse {
+    0%, 100% {
+        opacity: 0.35;
+        transform: rotate(calc(var(--dot-index) * 30deg)) translateY(-3.2rem) scale(0.82);
+    }
+
+    35% {
+        opacity: 1;
+        background: #f4f5f6;
+        transform: rotate(calc(var(--dot-index) * 30deg)) translateY(-3.2rem) scale(1);
+    }
+}

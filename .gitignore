@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime output
+*.log
+logs/
+pids/
+
+# Frontend build output
+Frontend/dist/
+Frontend/.vite/
+
+# Backend uploads and generated files
+Backend/uploads/
+Backend/tmp/
+Backend/coverage/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
