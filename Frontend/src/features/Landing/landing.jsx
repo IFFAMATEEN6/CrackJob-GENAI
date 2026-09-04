@@ -251,7 +251,7 @@ const Landing = () => {
 
           <Reveal delay={160} className="hero__subtitle">
             CrackJob reads your resume and the job description, then builds your
-            match score, likely questions, skill gaps, and a day-by-day prep plan \u2014
+            match score, likely questions, skill gaps, and a day-by-day prep plan
             all in under a minute.
           </Reveal>
 
