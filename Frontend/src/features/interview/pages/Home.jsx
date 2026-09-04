@@ -3,6 +3,7 @@ import "../style/home.scss"
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
 import LoadingOverlay from '../components/LoadingOverlay.jsx'
+import HomeButton from '../../../components/HomeButton.jsx'
 
 const Home = () => {
     const { loading, generateReport, reports } = useInterview()
@@ -39,6 +40,7 @@ const Home = () => {
 
     return (
         <div className='home-page'>
+            <HomeButton />
             {loading && <LoadingOverlay />}
             <header className='page-header'>
                 <h1>Create Your Custom <span className='highlight'>Interview Plan</span></h1>

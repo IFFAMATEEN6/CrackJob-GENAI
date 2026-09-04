@@ -2,6 +2,7 @@ import React,{useState} from 'react'
 import { useNavigate, Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 import LoadingOverlay from '../../interview/components/LoadingOverlay.jsx'
+import HomeButton from '../../../components/HomeButton.jsx'
 
 const Register = () => {
 
@@ -15,11 +16,12 @@ const Register = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
         await handleRegister({username,email,password})
-        navigate("/")
+        navigate("/home")
     }
 
     return (
         <main className="auth-page">
+        <HomeButton />
         {loading && <LoadingOverlay />}
         <section className="auth-card" aria-labelledby="register-title">
             <div className="auth-card__header">

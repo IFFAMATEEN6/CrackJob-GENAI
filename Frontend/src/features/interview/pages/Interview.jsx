@@ -3,6 +3,7 @@ import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate, useParams } from 'react-router'
 import LoadingOverlay from '../components/LoadingOverlay.jsx'
+import HomeButton from '../../../components/HomeButton.jsx'
 
 // ── Interview Hook & Sample Data ────────────────────────────────────────────
 
@@ -92,6 +93,7 @@ const Interview = () => {
 
     return (
         <div className='interview-page'>
+            <HomeButton />
             {loading && <LoadingOverlay />}
             <div className='interview-layout'>
 
