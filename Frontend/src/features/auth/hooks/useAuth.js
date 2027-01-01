@@ -6,41 +6,56 @@ import { login, register, logout, getMe } from "../services/auth.api.js"
 export const useAuth = () => {
     const context = useContext(AuthContext)
     const {user, setUser, loading, setLoading} = context
-    
-
 
     const handleLogin = async ({email, password}) => {
         setLoading(true)
-        try{
-            const data = await login(email, password) 
-            setUser(data.user)
-        } catch(err){
+        try {
+            const data = await login(email, password)
 
-        } finally{
-             setLoading(false)
+            if (!data?.user) {
+                return false
+            }
+
+            setUser(data.user)
+            return true
+        } catch (err) {
+            console.error(err)
+            return false
+        } finally {
+            setLoading(false)
+        }
     }
-}
+
     const handleRegister = async ({name, email, password}) => {
         setLoading(true)
-        try{
+        try {
             const data = await register(name, email, password)
-            setUser(data.user)
-        } catch(err){
 
-        } finally{
+            if (!data?.user) {
+                return false
+            }
+
+            setUser(data.user)
+            return true
+        } catch (err) {
+            console.error(err)
+            return false
+        } finally {
             setLoading(false)
-}}
+        }
+    }
 
     const handleLogout = async () => {
         setLoading(true)
-        try{
-            const data = await logout()
+        try {
+            await logout()
             setUser(null)
-        } catch(err){
-        } finally{
+        } catch (err) {
+            console.error(err)
+        } finally {
             setLoading(false)
+        }
     }
-}
 
     useEffect (() => {
         const getAndSetUser = async () => {

@@ -17,8 +17,11 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await handleLogin({email, password})
-    navigate("/home")
+    const success = await handleLogin({ email: email.trim(), password })
+
+    if (success) {
+      navigate("/home")
+    }
   }
   
   return (

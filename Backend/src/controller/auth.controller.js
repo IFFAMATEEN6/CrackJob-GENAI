@@ -20,13 +20,15 @@ async function registerUserController(req, res) {
 
 
     const { name, email, password } = req.body
+    const normalizedName = String(name || "").trim()
+    const normalizedEmail = String(email || "").trim().toLowerCase()
 
-    if (!name || !email || !password) {
+    if (!normalizedName || !normalizedEmail || !password) {
         return res.status(400).json({ message: "Name, email, and password are required" })
     }
     
     const isUserExists = await userModel.findOne({
-        $or: [{ email }, { name }]
+        $or: [{ email: normalizedEmail }, { name: normalizedName }]
     })
 
     if (isUserExists) {
@@ -45,8 +47,8 @@ async function registerUserController(req, res) {
     const hashedPassword = await bcrypt.hash(password, 10)
 
     const user = new userModel({
-        name,
-        email,
+        name: normalizedName,
+        email: normalizedEmail,
         password: hashedPassword
     })
 
@@ -72,8 +74,9 @@ async function registerUserController(req, res) {
  */
 async function loginUserController(req, res) {
     const { email, password } = req.body
+    const normalizedEmail = String(email || "").trim().toLowerCase()
 
-    const user = await userModel.findOne({ email })
+    const user = await userModel.findOne({ email: normalizedEmail })
     if (!user) {
         return res.status(400).json({ message: "Invalid email or password" })
     }

@@ -24,11 +24,11 @@ authRouter.post("/login", authController.loginUserController);
 
 
 /**
- *  @route GET /api/auth/logout
+ *  @route POST /api/auth/logout
  * @description Logout a user by clearing the JWT token cookie and blacklisting the token
  * @access Public
  */ 
-authRouter.get("/logout", authController.logoutUserController); 
+authRouter.post("/logout", authController.logoutUserController); 
 
 
 
